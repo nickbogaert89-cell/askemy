@@ -677,8 +677,8 @@ export default function App() {
     <div style={{ position:"fixed", inset:0, zIndex:100, background:"#0d0c0a", display:"flex", flexDirection:"column", justifyContent:"center", alignItems:"stretch", overflowY:"auto", padding:"40px 28px" }}>
       <div style={{ maxWidth:480, margin:"0 auto", width:"100%" }}>
         {[
-          { label:"For whom.", key:"about" },
           { label:"What we do.", key:"what" },
+          { label:"For whom.", key:"about" },
           { label:"Who is Emy.", key:"who" },
           { label:"Talk to Emy.", key:"talk" },
         ].map((item, i, arr) => (
@@ -726,43 +726,17 @@ export default function App() {
 
       <Divider/>
 
-      {/* ── About ── */}
-      <div ref={aboutRef} className="emy-section">
+      {/* ── What we do (intro + services), For whom, Membership ── */}
+      <div ref={whatRef} className="emy-section">
         <Section>
-          <Label>{copy.labelAbout}</Label>
-          <div className="emy-body" style={{ marginBottom:56 }}>
-            <p style={{ marginBottom:18 }}>{copy.aboutP1}</p>
-            <p style={{ marginBottom:18 }}>{copy.aboutP2}</p>
-            <p style={{ marginBottom:18 }}>{copy.aboutP3}</p>
-            <p style={{ marginBottom:0, color:"rgba(255,255,255,0.35)" }}>{copy.aboutP4}</p>
-          </div>
-
-          {/* For Whom */}
-          <div style={{ borderTop:"1px solid rgba(255,255,255,0.1)", paddingTop:48, marginBottom:56 }}>
-            <Label>For whom.</Label>
-            <p style={{ lineHeight:1.85, color:"rgba(255,255,255,0.65)", marginBottom:6 }}>
-              A lifestyle membership for those who expect more.
-            </p>
-            <p style={{ lineHeight:1.85, color:"rgba(255,255,255,0.65)", marginBottom:32 }}>
-              Because your time is better spent elsewhere.
-            </p>
-            <div className="emy-for-whom-grid">
-              {FOR_WHOM.map((p, i) => (
-                <div key={i} style={{ padding:"22px 18px", borderRight:"1px solid rgba(255,255,255,0.08)", borderBottom:"1px solid rgba(255,255,255,0.08)" }}>
-                  <i className={`ti ${p.icon}`} style={{ fontSize:16, color:"rgba(255,255,255,0.32)", display:"block", marginBottom:10 }}/>
-                  <div className="emy-item-title" style={{ color:"rgba(255,255,255,0.72)", marginBottom:6 }}>{p.title}</div>
-                  <p style={{ color:"rgba(255,255,255,0.38)" }}>{p.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* What we do */}
-          <div ref={whatRef} style={{ borderTop:"1px solid rgba(255,255,255,0.1)", paddingTop:48, marginBottom:56 }}>
+          <div style={{ marginBottom:56 }}>
             <Label>What we do.</Label>
-            <p style={{ fontSize:15, color:"rgba(255,255,255,0.72)", marginBottom:24, lineHeight:1.85 }}>
-              Everything that costs you time.
-            </p>
+            <div className="emy-body" style={{ marginBottom:24 }}>
+              <p style={{ marginBottom:18 }}>{copy.aboutP1}</p>
+              <p style={{ marginBottom:18 }}>{copy.aboutP2}</p>
+              <p style={{ marginBottom:0, color:"rgba(255,255,255,0.72)" }}>Everything that costs you time.</p>
+            </div>
             <div style={{ display:"flex", flexDirection:"column" }}>
               {WHAT_I_DO.map((s, i) => (
                 <a key={i} href={`/what-we-do/${s.slug}`} onClick={e => { e.preventDefault(); navigate(`/what-we-do/${s.slug}`); }} style={{ display:"flex", gap:18, padding:"22px 0", borderTop:"1px solid rgba(255,255,255,0.08)", textDecoration:"none", cursor:"pointer" }}>
@@ -778,6 +752,30 @@ export default function App() {
             <p style={{ marginTop:24, fontSize:15, lineHeight:1.8, color:"rgba(255,255,255,0.35)", borderTop:"1px solid rgba(255,255,255,0.07)", paddingTop:20 }}>
               Don't see what you need? Ask anyway. If it can be arranged, we will arrange it.
             </p>
+          </div>
+
+          {/* For Whom */}
+          <div ref={aboutRef} style={{ borderTop:"1px solid rgba(255,255,255,0.1)", paddingTop:48, marginBottom:56 }}>
+            <Label>For whom.</Label>
+            <div className="emy-body" style={{ marginBottom:24 }}>
+              <p style={{ marginBottom:18 }}>{copy.aboutP3}</p>
+              <p style={{ marginBottom:0, color:"rgba(255,255,255,0.35)" }}>{copy.aboutP4}</p>
+            </div>
+            <p style={{ lineHeight:1.85, color:"rgba(255,255,255,0.65)", marginBottom:6 }}>
+              A lifestyle membership for those who expect more.
+            </p>
+            <p style={{ lineHeight:1.85, color:"rgba(255,255,255,0.65)", marginBottom:32 }}>
+              Because your time is better spent elsewhere.
+            </p>
+            <div className="emy-for-whom-grid">
+              {FOR_WHOM.map((p, i) => (
+                <div key={i} style={{ padding:"22px 18px", borderRight:"1px solid rgba(255,255,255,0.08)", borderBottom:"1px solid rgba(255,255,255,0.08)" }}>
+                  <i className={`ti ${p.icon}`} style={{ fontSize:16, color:"rgba(255,255,255,0.32)", display:"block", marginBottom:10 }}/>
+                  <div className="emy-item-title" style={{ color:"rgba(255,255,255,0.72)", marginBottom:6 }}>{p.title}</div>
+                  <p style={{ color:"rgba(255,255,255,0.38)" }}>{p.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Membership */}
