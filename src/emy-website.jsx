@@ -208,6 +208,7 @@ export default function App({ initialPath }) {
   const [service, setService] = useState(() => (initialPath != null ? findService(initialPath) : current()));
   const [open, setOpen] = useState(false);
   const first = useRef(true);
+  const target = useRef(null); // section to scroll to after switching page
 
   useEffect(() => {
     const sync = () => { setService(current()); setOpen(false); };
@@ -220,10 +221,23 @@ export default function App({ initialPath }) {
   useEffect(() => {
     const m = metaFor(service);
     document.title = m.title;
-    if (first.current) { first.current = false; if (!PREVIEW) return; }
+    if (first.current) {
+      first.current = false;
+      if (!PREVIEW) {
+        // Arrived through a link such as /#membership: go there, then drop the
+        // section from the address so the phone doesn't reopen the site there.
+        const el = /^#[a-z]/.test(window.location.hash) && document.getElementById(window.location.hash.slice(1));
+        if (el) {
+          el.scrollIntoView({ behavior: "instant" });
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        return;
+      }
+    }
     document.querySelector('meta[name="description"]')?.setAttribute("content", m.desc);
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://ask-emy.com${m.path}`);
-    const id = window.location.hash.slice(1);
+    const id = target.current || window.location.hash.slice(1);
+    target.current = null;
     const el = id && document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
@@ -242,12 +256,16 @@ export default function App({ initialPath }) {
     if (!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     const href = a.getAttribute("href");
     if (/^(\/|#)/.test(href)) setOpen(false);
-    if (PREVIEW || !href.startsWith("/")) return;
+    if (PREVIEW || !/^(\/|#)/.test(href)) return;
     const [path, hash] = href.split("#");
     e.preventDefault();
-    window.history.pushState(null, "", href);
-    const next = findService(path);
-    if (next !== service) setService(next);
+    const next = path ? findService(path) : service;
+    if (next !== service) {
+      // Sections stay out of the address, see above.
+      window.history.pushState(null, "", path);
+      target.current = hash || null;
+      setService(next);
+    }
     else if (hash) document.getElementById(hash)?.scrollIntoView();
     else window.scrollTo({ top: 0 });
   };
