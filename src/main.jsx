@@ -1,22 +1,19 @@
-import React, { useState, useEffect } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
 import App from "./emy-website.jsx";
-import AdminPanel from "./AdminPanel.jsx";
+import "./site.css";
+
+// The admin (and Firebase with it) only loads on #/admin, not for visitors.
+const AdminPanel = import.meta.env.MODE === "preview" ? null : lazy(() => import("./AdminPanel.jsx"));
 
 function Root() {
-  const [hash, setHash] = useState(typeof window !== "undefined" ? window.location.hash : "");
+  const [admin, setAdmin] = useState(window.location.hash === "#/admin");
   useEffect(() => {
-    const onHash = () => setHash(window.location.hash);
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    const f = () => setAdmin(window.location.hash === "#/admin");
+    window.addEventListener("hashchange", f);
+    return () => window.removeEventListener("hashchange", f);
   }, []);
-
-  if (hash === "#/admin") return <AdminPanel />;
-  return <App />;
+  return admin && AdminPanel ? <Suspense fallback={null}><AdminPanel /></Suspense> : <App />;
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <Root />
-  </React.StrictMode>
-);
+ReactDOM.createRoot(document.getElementById("root")).render(<Root />);
