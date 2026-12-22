@@ -15,15 +15,13 @@ export const CONTACT = {
 export const FOR_WHOM = [
   { title:"Entrepreneurs & executives", desc:"Your time is your most valuable asset. Let me protect it." },
   { title:"Frequent travellers", desc:"From private aviation to hotel suites, every detail arranged before you ask." },
-  { title:"Families", desc:"Complex schedules, multiple properties, children. One person handles it all." },
-  { title:"Expats in Antwerp", desc:"New to Belgium and Antwerp? One person who already knows the city, from opening a bank account to finding the best table in town." },
-  { title:"Private banking clients", desc:"Referred by your wealth manager. Expects the same level of service in daily life." },
-  { title:"Those who simply know", desc:"You know what you want. You just need someone to make it happen." },
+  { title:"Families", desc:"Complex schedules, multiple properties, children. All of it looked after." },
+  { title:"Expats in Antwerp", desc:"New to Belgium and Antwerp? Everything arranged, from opening a bank account to finding the best table in town." },
 ];
 
 export const MEMBERSHIPS = [
-  { title:"Solo", price:"€ 175", unit:"per month, excl. VAT", sub:"For individuals who want one person to handle it all.", desc:"One dedicated contact. Available when you need it." },
-  { title:"Family", price:"On request", sub:"For families with a full schedule and high expectations.", desc:"Multiple people, multiple properties, multiple needs, handled by one person who knows your family. Every family is different. Let's talk about what works for yours." },
+  { title:"Solo", price:"€ 175", unit:"per month, excl. VAT", sub:"For individuals who want their time back.", desc:"Personal support, available when you need it." },
+  { title:"Family", price:"On request", sub:"For families with a full schedule and high expectations.", desc:"Multiple people, multiple properties, multiple needs. Every family is different, so let's talk about what works for yours." },
   { title:"Business", price:"Tailored", unit:"to your needs", sub:"For entrepreneurs, executives, and their teams.", desc:"Whether it's travel for your management team, client entertainment, or personal support for your key people, I build a setup that fits your business. No standard packages. Just what you actually need." },
 ];
 

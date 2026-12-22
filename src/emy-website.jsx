@@ -102,7 +102,7 @@ function Home() {
             <h2>Not a service. A&nbsp;relationship.</h2>
             <p className="lead soft">Personal. Discreet. And over time, effortless, because we learn your preferences, your standards, your life.</p>
           </div>
-          <div className="who6">
+          <div className="who4">
             {FOR_WHOM.map((p) => (
               <div key={p.title}><h3>{p.title}</h3><p className="soft">{p.desc}</p></div>
             ))}
@@ -136,9 +136,7 @@ function Home() {
         <div>
           <h2>My name is Emy.</h2>
           <p className="lead">After ten years in private aviation, I know what is expected, and what it takes to deliver. I understand the standards, the discretion, the details that matter.</p>
-          <p className="soft">Alongside that, travel has always been my passion. I've been lucky enough to explore some of the most extraordinary corners of the world, and that curiosity for discovering something special has never really faded.</p>
-          <p className="soft">Today, I get to put that same passion to work for my clients: finding the places, people, and details that make an experience unforgettable. There's nothing I love more than arranging it all, down to the last detail, so you don't have to.</p>
-          <p className="soft">That's why I started EMY, a lifestyle membership for people who expect more. Based in Antwerp. Connected globally.</p>
+          <p className="soft">Travel has always been my passion. Today, I put that same passion to work for my clients: finding the places, people, and details that make an experience unforgettable. Based in Antwerp. Connected globally.</p>
         </div>
       </section>
     </>
