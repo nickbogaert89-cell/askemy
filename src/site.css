@@ -37,10 +37,20 @@ h3{font-size:24px;letter-spacing:-.025em;line-height:1.15}
 .hero .live span{z-index:1}
 .intro{display:grid;grid-template-columns:7fr 5fr;gap:32px clamp(32px,6vw,104px);align-items:end}
 .wide{max-width:13em}
-.what{display:grid;grid-template-columns:5fr 7fr;gap:40px clamp(32px,6vw,104px);align-items:start;margin-top:clamp(48px,6vw,88px)}
-.what>p{position:sticky;top:104px}
-.rows a{display:block;padding:24px 0;border-top:1px solid #4a4a4a}
-.rows{border-bottom:1px solid #4a4a4a}
+.what{margin-top:clamp(28px,3vw,40px)}
+.arrow{flex:none;width:26px;height:26px;transition:transform .2s}
+a:hover>.arrow,a:hover .go .arrow{transform:translateX(6px)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:clamp(40px,5vw,72px) 0 clamp(32px,4vw,56px)}
+.tiles a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4;padding:22px;overflow:hidden}
+.tiles img{position:absolute;inset:0;height:100%;object-fit:cover;transition:transform .5s}
+.tiles a:hover img{transform:scale(1.04)}
+.tiles a::before{content:"";position:absolute;inset:30% 0 0;z-index:1;background:linear-gradient(transparent,#000d)}
+.tiles h3,.go{position:relative;z-index:1}
+.tiles h3{font-size:clamp(21px,2vw,30px);letter-spacing:-.035em}
+.go{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700}
+.go .arrow{width:22px;height:22px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,6vw,104px)}
+.rows a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;border-top:1px solid #4a4a4a}
 .rows h3{font-size:clamp(25px,2.5vw,36px);margin-bottom:8px;letter-spacing:-.035em}
 .rows a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .rows+p,.after{margin-top:32px}
@@ -104,9 +114,10 @@ details p{padding:0 40px 24px 0}
   .hero{grid-template-columns:1fr;grid-template-rows:2fr 3fr}
   .hero span{font-size:clamp(56px,18.5vw,120px)}
   .hero>div{padding-bottom:24px}
-  .what>p{position:static}
+  .tiles{grid-template-columns:1fr 1fr;gap:10px}.tiles a{padding:16px}
+  .rows{grid-template-columns:1fr}
   .duo{grid-template-columns:1fr}.duo .wrap{padding-right:22px;padding-bottom:56px}
-  .intro,.what,.emy,.cols,.tiers{grid-template-columns:1fr}
+  .intro,.emy,.cols,.tiers{grid-template-columns:1fr}
   .who4{gap:40px 24px}
   .tiers{gap:56px}.price{margin-top:26px}.unit{min-height:0;margin-bottom:18px}
   .emy>img{min-height:0;aspect-ratio:1}

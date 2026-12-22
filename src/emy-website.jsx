@@ -46,6 +46,10 @@ export function faqSchema(faqs) {
 
 const Paras = ({ text, className }) => [].concat(text).map((p, i) => <p key={i} className={className}>{p}</p>);
 
+const Arrow = () => (
+  <svg className="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg>
+);
+
 // `photo` shows the portrait: on service pages, not on the homepage or on
 // pages that already have a photo of Emy (introPhoto).
 function Talk({ photo }) {
@@ -81,17 +85,24 @@ function Home() {
           <h2 className="wide">Some things are better left to someone who truly knows you.</h2>
           <div className="what">
             <p className="lead">A discreet, personal lifestyle membership for entrepreneurs, families and individuals. One dedicated point of contact. Whatever you need, handled.</p>
-            <div>
-              <div className="rows">
-                {SERVICES.map((s) => (
-                  <a key={s.slug} href={pathOf(s.slug)}>
-                    <h3>{s.title}</h3>
-                    <p className="soft">{s.desc}</p>
-                  </a>
-                ))}
-              </div>
-              <p>Don't see what you need? Ask anyway. If it can be arranged, we will arrange it.</p>
+            <div className="tiles">
+              {SERVICES.filter((s) => s.cover).map((s) => (
+                <a key={s.slug} href={pathOf(s.slug)}>
+                  <img src={asset(s.cover)} alt="" loading="lazy" />
+                  <h3>{s.title}</h3>
+                  <span className="go">View <Arrow /></span>
+                </a>
+              ))}
             </div>
+            <div className="rows">
+              {SERVICES.filter((s) => !s.cover).map((s) => (
+                <a key={s.slug} href={pathOf(s.slug)}>
+                  <div><h3>{s.title}</h3><p className="soft">{s.desc}</p></div>
+                  <Arrow />
+                </a>
+              ))}
+            </div>
+            <p>Don't see what you need? Ask anyway. If it can be arranged, we will arrange it.</p>
           </div>
         </div>
       </section>
