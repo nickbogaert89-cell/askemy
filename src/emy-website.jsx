@@ -169,6 +169,13 @@ function ServicePage({ service: s }) {
         </div>
       </div>
 
+      {s.affiliation && (
+        <div className="partner">
+          <img src={asset(s.affiliation.logo)} alt={s.affiliation.logoAlt} />
+          <div><h2>Hotel privileges</h2><Paras text={s.affiliation.text} className="lead" /></div>
+        </div>
+      )}
+
       {s.photos?.length > 0 && (
         <div className={`pics n${s.photos.length}`}>
           {s.photos.map((src, i) => <img key={src} src={asset(src)} alt={`${s.title} ${i + 1}`} loading="lazy" />)}
@@ -181,15 +188,6 @@ function ServicePage({ service: s }) {
         const e = typeof ex === "string" ? { text: ex } : ex;
         return <div className="cols" key={i}><div><h2>{e.title || "Example"}</h2>{e.photo && <img className="case" src={asset(e.photo)} alt={e.photoAlt || ""} loading="lazy" />}</div><div><Paras text={e.text} className={e.photo ? "lead soft" : "soft"} /></div></div>;
       })}
-      {s.affiliation && (
-        <div className="cols">
-          <h2>Hotel privileges</h2>
-          <div>
-            <Paras text={s.affiliation.text} className="soft" />
-            <img className="partner" src={asset(s.affiliation.logo)} alt={s.affiliation.logoAlt} />
-          </div>
-        </div>
-      )}
       {s.faqs?.length > 0 && (
         <div className="cols">
           <div><h2>Good to know</h2>{s.faqPhoto && <img className="case" src={asset(s.faqPhoto.src)} alt={s.faqPhoto.alt} loading="lazy" />}</div>
