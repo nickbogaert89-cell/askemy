@@ -211,7 +211,16 @@ export default function App({ initialPath }) {
   const target = useRef(null); // section to scroll to after switching page
 
   useEffect(() => {
-    const sync = () => { setService(current()); setOpen(false); };
+    const sync = () => {
+      // An old address such as /#talk opened in a tab that already shows the site.
+      if (!PREVIEW && /^#[a-z]/.test(window.location.hash)) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        // After the browser's own jump to the section, not before it.
+        setTimeout(() => window.scrollTo({ top: 0, behavior: "instant" }), 50);
+      }
+      setService(current());
+      setOpen(false);
+    };
     window.addEventListener("popstate", sync);
     window.addEventListener("hashchange", sync);
     return () => { window.removeEventListener("popstate", sync); window.removeEventListener("hashchange", sync); };
@@ -223,16 +232,7 @@ export default function App({ initialPath }) {
     document.title = m.title;
     if (first.current) {
       first.current = false;
-      if (!PREVIEW) {
-        // Arrived through a link such as /#membership: go there, then drop the
-        // section from the address so the phone doesn't reopen the site there.
-        const el = /^#[a-z]/.test(window.location.hash) && document.getElementById(window.location.hash.slice(1));
-        if (el) {
-          el.scrollIntoView({ behavior: "instant" });
-          window.history.replaceState(null, "", window.location.pathname + window.location.search);
-        }
-        return;
-      }
+      if (!PREVIEW) return; // opens at the top, see index.html
     }
     document.querySelector('meta[name="description"]')?.setAttribute("content", m.desc);
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://ask-emy.com${m.path}`);
@@ -261,7 +261,7 @@ export default function App({ initialPath }) {
     e.preventDefault();
     const next = path ? findService(path) : service;
     if (next !== service) {
-      // Sections stay out of the address, see above.
+      // Sections stay out of the address, so the browser can't reopen the site there.
       window.history.pushState(null, "", path);
       target.current = hash || null;
       setService(next);

@@ -12,11 +12,11 @@
           var rest = params.toString();
           window.history.replaceState(null, "", p + (rest ? "?" + rest : "") + window.location.hash);
         }
-        // Reopening or refreshing the site starts at the top, not at the section
-        // (e.g. /#talk) that was open last time. #/admin is left alone.
+        // The site always opens at the top. Browsers remember and autocomplete old
+        // addresses such as /#talk, so a section in the address is dropped on every
+        // load, not only on a refresh. #/admin is left alone.
         window.history.scrollRestoration = "manual";
-        var nav = performance.getEntriesByType("navigation")[0];
-        if (nav && nav.type === "reload" && /^#[a-z]/.test(window.location.hash)) {
+        if (/^#[a-z]/.test(window.location.hash)) {
           window.history.replaceState(null, "", window.location.pathname + window.location.search);
         }
       })();
