@@ -285,7 +285,7 @@ export default function App({ initialPath }) {
       </main>
       <footer>
         <div>
-          <span>{CONTACT.company}<span className="soft">{CONTACT.vat}</span>{service && !service.introPhoto && <span className="soft">{service.photos?.length ? "Photos" : "Portrait"}: Chiara Steemans</span>}</span>
+          <span>{CONTACT.company}<span className="soft">{CONTACT.vat}</span>{service && !service.introPhoto && <span className="soft">{service.photos?.length && !service.ownPhotos ? "Photos" : "Portrait"}: Chiara Steemans</span>}</span>
           <span><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></span>
         </div>
       </footer>
