@@ -45,6 +45,8 @@ a:hover>.arrow,a:hover .go .arrow{transform:translateX(6px)}
 /* Keeps the grid full while not every service has a photo yet */
 @media(min-width:861px){
   .tiles:has(a:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}
+  .tiles:has(a:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}
+  .tiles:has(a:nth-child(6):last-child) a{aspect-ratio:5/4}
   .rows:has(a:nth-child(3):last-child){grid-template-columns:repeat(3,1fr);column-gap:clamp(28px,4vw,72px)}
 }
 .tiles img{position:absolute;inset:0;height:100%;object-fit:cover;transition:transform .5s}
